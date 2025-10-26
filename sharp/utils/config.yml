@@ -1,0 +1,38 @@
+logging:
+  level: INFO
+nodes:
+  Dummy:
+    include_transform_1: true
+    param1: default
+    param2: 43
+    version: 0.1.0
+  Filter:
+    adaptive_C: 2
+    adaptive_blockSize: 11
+    background_removal_algorithm: grabcut
+    denoising_h: 10
+    denoising_hColor: 10
+    denoising_searchWindowSize: 21
+    denoising_templateWindowSize: 7
+    grabcut_iterCount: 5
+    grabcut_rect_height_offset: 20
+    grabcut_rect_width_offset: 20
+    grabcut_rect_x: 10
+    grabcut_rect_y: 10
+    simple_threshold: 200
+    use_denoising: true
+    use_remove_background: true
+    version: 0.1.0
+  Read:
+    version: 0.1.0
+    bgr_to_rgb: true
+    normalize: false
+    uint8_conversion: true
+    grey_scale: false
+paths:
+  nodes_dir: sharp/nodes
+pipeline:
+  sequence:
+  - Read
+  - Filter
+  version: 0.1.1

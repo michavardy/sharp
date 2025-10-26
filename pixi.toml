@@ -1,0 +1,22 @@
+[workspace]
+name = "sharp"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+python = ">=3.11,<3.12"
+opencv = "*"
+click = "*"          # for building the CLI
+numpy = "*"          # OpenCV depends on it, but we include it explicitly
+yaml = ">=0.2.5,<0.3"
+pyyaml = ">=6.0.3,<7"
+pytest = ">=8.4.2,<9"
+matplotlib = ">=3.10.7,<4"
+
+[tasks]
+# Run your CLI (replace 'sharp' with your entrypoint module)
+sharp = "python -m sharp.cli"
+
+# You can also add a dev task to test or lint your CLI
+test = "pytest"

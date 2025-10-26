@@ -1,0 +1,14 @@
+logging:
+  level: INFO
+pipeline:
+  version: 0.1.0
+  sequence:
+    - Dummy
+nodes:
+  Dummy:
+    include_transform_1: true
+    param1: default
+    param2: 43
+    version: 0.1.0
+paths:
+  nodes_dir: sharp/nodes
